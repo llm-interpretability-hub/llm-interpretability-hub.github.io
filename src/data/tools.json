@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Transformer Lens",
+    "url": "https://github.com/TransformerLensOrg/TransformerLens",
+    "category": "Frameworks",
+    "description": "The standard library for mechanistic interpretability of GPT-style models: hook into every internal activation, patch, and analyze."
+  },
+  {
+    "name": "nnsight",
+    "url": "https://github.com/ndif-team/nnsight",
+    "category": "Frameworks",
+    "description": "Interpretable access to any PyTorch model's internals, with remote execution on NDIF infrastructure for large models."
+  },
+  {
+    "name": "pyvene",
+    "url": "https://github.com/stanfordnlp/pyvene",
+    "category": "Intervention",
+    "description": "Stanford's library for activation interventions on PyTorch models — interchange interventions, representation fine-tuning (ReFT)."
+  },
+  {
+    "name": "SAELens",
+    "url": "https://github.com/jbloomAus/SAELens",
+    "category": "Sparse Autoencoders",
+    "description": "Training and analyzing sparse autoencoders on language model activations, with a large catalog of pre-trained SAEs."
+  },
+  {
+    "name": "Qwen-Scope",
+    "url": "https://huggingface.co/collections/Qwen/qwen-scope",
+    "category": "Sparse Autoencoders",
+    "description": "An open suite of SAEs on Qwen3/Qwen3.5: 14 groups across 7 model variants (dense & MoE), turning sparse features into practical development tools for steering, evaluation, data workflows, and post-training."
+  },
+  {
+    "name": "Gemma Scope",
+    "url": "https://deepmind.google/models/gemma/gemma-scope/",
+    "category": "Sparse Autoencoders",
+    "description": "Google DeepMind's open suite of JumpReLU SAEs trained on every layer and sublayer of Gemma 2, with an interactive demo and full model weights."
+  },
+  {
+    "name": "circuit-tracer",
+    "url": "https://github.com/decoderesearch/circuit-tracer",
+    "category": "Attribution",
+    "description": "Open-source tooling behind Anthropic's circuit tracing work: generates attribution graphs that reveal computational pathways in language models."
+  },
+  {
+    "name": "Neuronpedia",
+    "url": "https://www.neuronpedia.org/",
+    "category": "Visualization",
+    "description": "Interactive explorer for SAE features and neurons across many open models, with dashboards and API access."
+  },
+  {
+    "name": "baukit",
+    "url": "https://github.com/davidbau/baukit",
+    "category": "Frameworks",
+    "description": "David Bau's toolkit for probing and editing network internals — the basis of ROME and related model-editing work."
+  }
+]

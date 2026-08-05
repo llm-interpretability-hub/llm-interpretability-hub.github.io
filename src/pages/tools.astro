@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import tools from '../data/tools.json';
+---
+
+<Layout
+  title="Tools"
+  description="Hand-picked open-source tools for LLM interpretability: frameworks, SAE tooling, attribution, and visualization."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>Tools</h1>
+      <p>
+        Hand-picked open-source tooling for interpretability research. This list is maintained manually —
+        automatic aggregation of new releases is on our roadmap.
+      </p>
+    </div>
+  </header>
+
+  <div class="container" style="padding-bottom: 80px;">
+    <div class="card-grid">
+      {
+        tools.map((t) => (
+          <div class="tool-item">
+            <span class="t-cat">{t.category}</span>
+            <h3>
+              <a href={t.url} target="_blank" rel="noopener noreferrer">
+                {t.name} ↗
+              </a>
+            </h3>
+            <p>{t.description}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="papers-count" style="margin-top: 32px;">
+      Missing a tool? Email us at <a href="mailto:xiwei.zw@alibaba-inc.com">xiwei.zw@alibaba-inc.com</a>.
+    </p>
+  </div>
+</Layout>

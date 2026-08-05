@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+---
+
+<Layout title="Home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="kicker">LLM Interpretability &middot; Token Foundry &middot; Alibaba Token Hub Business Group</span>
+      <h1>Opening the black box of large language models</h1>
+      <p class="lede">
+        {SITE.name} is a community portal for LLM interpretability research —
+        tutorials, papers, tools, and events, curated and continuously updated.
+      </p>
+      <div class="actions">
+        <a class="btn btn-dark" href="/tutorials">KDD 2026 Tutorial →</a>
+        <a class="btn btn-outline" href="/papers">Browse Papers</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Announcement -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="announce">
+        <div>
+          <div class="a-title">Join us at KDD 2026 — Sunday, August 9, 2026</div>
+          <div class="a-meta">
+            Tutorial: <em>Interpretability in the Era of Large Language Models</em> &middot; 1:00 PM &ndash; 5:00 PM &middot; 401B, International Convention Center in Jeju, Korea
+          </div>
+        </div>
+        <a class="btn btn-clay btn-sm" href="/tutorials">Full schedule & materials</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portal sections -->
+  <section class="section section-band">
+    <div class="container">
+      <h2 class="section-title text-center">Explore the hub</h2>
+      <p class="section-subtitle text-center">Everything we publish, in five sections</p>
+      <div class="card-grid">
+        <a class="card" href="/tutorials">
+          <span class="card-tag">Tutorials</span>
+          <h3>Tutorials & Workshops</h3>
+          <p>Full schedules, slides, and reading lists from our conference tutorials — starting with KDD 2026 in Jeju.</p>
+        </a>
+        <a class="card" href="/papers">
+          <span class="card-tag">Papers</span>
+          <h3>Research Library</h3>
+          <p>A curated, searchable collection of 4,000+ interpretability papers and blog posts from across the field.</p>
+        </a>
+        <a class="card" href="/tools">
+          <span class="card-tag">Tools</span>
+          <h3>Open-Source Tools</h3>
+          <p>Hand-picked frameworks and tooling for mechanistic interpretability, from circuit tracing to SAEs.</p>
+        </a>
+        <a class="card" href="/events">
+          <span class="card-tag">Events</span>
+          <h3>Events</h3>
+          <p>Tutorials, workshops, and deadlines we are involved in or tracking across the community.</p>
+        </a>
+        <a class="card" href="/chat">
+          <span class="card-tag">Chat</span>
+          <h3>AI Assistant</h3>
+          <p>Ask questions grounded in the hub's content — launching soon.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="n">4,000+</div>
+          <div class="l">Papers indexed</div>
+        </div>
+        <div class="stat-box">
+          <div class="n">5</div>
+          <div class="l">Tutorial sessions @ KDD'26</div>
+        </div>
+        <div class="stat-box">
+          <div class="n">9</div>
+          <div class="l">Open-source tools curated</div>
+        </div>
+        <div class="stat-box">
+          <div class="n">∞</div>
+          <div class="l">Open to the community</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our work -->
+  <section class="section section-band">
+    <div class="container">
+      <h2 class="section-title text-center">From our team</h2>
+      <p class="section-subtitle text-center">
+        Selected work by LLM Interpretability, Token Foundry, Alibaba Token Hub Business Group
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-tag">Pinpoint Training</span>
+          <h3>Interpretability-Guided Optimization</h3>
+          <p>
+            Pinpoint Training, Steering, and Quantization: turning interpretability insights into precise capability
+            gains and extreme low-bit compression with minimal loss. Details in our KDD 2026 tutorial, Part IV.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">KDD 2026 Tutorial</span>
+          <h3>Interpretability in the Era of LLMs</h3>
+          <p>
+            Our half-day tutorial at KDD 2026 in Jeju: mechanistic methodology, empirical practices, and industrial
+            applications — from microscopic neural analysis to production deployment.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">More coming</span>
+          <h3>Our Paper List Is On the Way</h3>
+          <p>
+            We are assembling the full list of our interpretability publications — check back soon, or browse the
+            research library in the meantime.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,172 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Papers"
+  description="A curated, searchable library of 4,000+ LLM interpretability papers and blog posts."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>Papers</h1>
+      <p>
+        A curated library of interpretability research — searchable by title, author, venue, and keyword.
+        Data is loaded once and filtered entirely in your browser.
+      </p>
+    </div>
+  </header>
+
+  <div class="container" style="padding-bottom: 80px;">
+    <div class="papers-toolbar">
+      <input id="q" type="search" placeholder="Search titles, authors, keywords…" aria-label="Search papers" />
+      <select id="venue" aria-label="Filter by venue">
+        <option value="">All venues</option>
+      </select>
+      <select id="year" aria-label="Filter by year">
+        <option value="">All years</option>
+      </select>
+      <select id="type" aria-label="Filter by type">
+        <option value="">Papers &amp; blogs</option>
+        <option value="Paper">Papers only</option>
+        <option value="Blog">Blogs only</option>
+      </select>
+    </div>
+
+    <p class="papers-count">Showing <b id="shown">0</b> of <b id="total">…</b> entries</p>
+
+    <div id="papers-list">
+      <div class="papers-loading">Loading the library…</div>
+    </div>
+    <div id="papers-sentinel"></div>
+    <p class="papers-loading" id="papers-loading"></p>
+  </div>
+
+  <script>
+    interface Paper {
+      title: string;
+      authors: string;
+      year: number | null;
+      venue: string;
+      type: string;
+      link: string;
+      subfield: string;
+      keywords: string;
+    }
+
+    const PAGE = 60;
+    let DATA: Paper[] = [];
+    let filtered: Paper[] = [];
+    let cursor = 0;
+
+    const listEl = document.getElementById('papers-list')!;
+    const loadingEl = document.getElementById('papers-loading')!;
+    const shownEl = document.getElementById('shown')!;
+    const totalEl = document.getElementById('total')!;
+    const qEl = document.getElementById('q') as HTMLInputElement;
+    const venueEl = document.getElementById('venue') as HTMLSelectElement;
+    const yearEl = document.getElementById('year') as HTMLSelectElement;
+    const typeEl = document.getElementById('type') as HTMLSelectElement;
+
+    const escapeHTML = (s: string) =>
+      s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+
+    function cardHTML(p: Paper): string {
+      const title = escapeHTML(p.title);
+      const linked = p.link
+        ? `<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener">${title}</a>`
+        : title;
+      const meta = [p.authors ? escapeHTML(p.authors) : '', [p.venue, p.year].filter(Boolean).join(' · '), p.type]
+        .filter(Boolean)
+        .join(' &nbsp;·&nbsp; ');
+      const tags = p.keywords
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean)
+        .slice(0, 6)
+        .map((k) => `<span>${escapeHTML(k)}</span>`)
+        .join('');
+      return `<div class="paper-item"><h3>${linked}</h3><div class="paper-meta">${meta}</div>${
+        tags ? `<div class="paper-tags">${tags}</div>` : ''
+      }</div>`;
+    }
+
+    function matches(p: Paper): boolean {
+      const q = qEl.value.trim().toLowerCase();
+      if (venueEl.value && p.venue !== venueEl.value) return false;
+      if (yearEl.value && String(p.year) !== yearEl.value) return false;
+      if (typeEl.value && p.type !== typeEl.value) return false;
+      if (!q) return true;
+      const hay = `${p.title} ${p.authors} ${p.keywords} ${p.subfield}`.toLowerCase();
+      return q.split(/\s+/).every((w) => hay.includes(w));
+    }
+
+    function renderMore() {
+      const end = Math.min(cursor + PAGE, filtered.length);
+      let html = '';
+      for (let i = cursor; i < end; i++) html += cardHTML(filtered[i]);
+      listEl.insertAdjacentHTML('beforeend', html);
+      cursor = end;
+      loadingEl.textContent = cursor < filtered.length ? 'Scroll for more…' : filtered.length ? '— end of results —' : '';
+    }
+
+    function apply() {
+      filtered = DATA.filter(matches);
+      shownEl.textContent = filtered.length.toLocaleString();
+      listEl.innerHTML = '';
+      cursor = 0;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="papers-empty">No entries match. Try a different search.</div>';
+        loadingEl.textContent = '';
+        return;
+      }
+      renderMore();
+      renderMore();
+    }
+
+    function fillFilters() {
+      const venues = new Map<string, number>();
+      const years = new Set<number>();
+      for (const p of DATA) {
+        if (p.venue) venues.set(p.venue, (venues.get(p.venue) ?? 0) + 1);
+        if (p.year) years.add(p.year);
+      }
+      [...venues.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 25)
+        .forEach(([v, n]) => venueEl.insertAdjacentHTML('beforeend', `<option value="${escapeHTML(v)}">${escapeHTML(v)} (${n})</option>`));
+      [...years]
+        .sort((a, b) => b - a)
+        .forEach((y) => yearEl.insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`));
+    }
+
+    // Debounced search
+    let qt: ReturnType<typeof setTimeout>;
+    qEl.addEventListener('input', () => {
+      clearTimeout(qt);
+      qt = setTimeout(apply, 180);
+    });
+    [venueEl, yearEl, typeEl].forEach((el) => el.addEventListener('change', apply));
+
+    // Infinite scroll
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es[0].isIntersecting && cursor < filtered.length) renderMore();
+      },
+      { rootMargin: '600px' }
+    );
+    io.observe(document.getElementById('papers-sentinel')!);
+
+    // Load data
+    fetch('/papers.json')
+      .then((r) => r.json())
+      .then((data: Paper[]) => {
+        DATA = data;
+        totalEl.textContent = DATA.length.toLocaleString();
+        fillFilters();
+        apply();
+      })
+      .catch(() => {
+        listEl.innerHTML = '<div class="papers-empty">Failed to load papers.json.</div>';
+      });
+  </script>
+</Layout>

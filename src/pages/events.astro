@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import events from '../data/events.json';
+---
+
+<Layout
+  title="Events"
+  description="Tutorials, workshops, and community events on LLM interpretability."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>Events</h1>
+      <p>
+        Tutorials and workshops we organize, plus community events we are tracking.
+        As we host more workshops and tutorials at future venues, they will all be archived here.
+      </p>
+    </div>
+  </header>
+
+  <div class="container" style="padding-bottom: 80px;">
+    {
+      events.map((e) => (
+        <div class="event-item">
+          <span class="event-date">{e.date}</span>
+          <div>
+            <h3>
+              <a href={e.url}>{e.title}</a>
+            </h3>
+            <p>
+              {e.location} — {e.description}
+            </p>
+          </div>
+        </div>
+      ))
+    }
+
+    <p class="papers-count" style="margin-top: 32px;">
+      Conference-deadline tracking and community-event aggregation are coming soon.
+    </p>
+  </div>
+</Layout>

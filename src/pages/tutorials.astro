@@ -1,0 +1,356 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+---
+
+<Layout
+  title="Tutorials"
+  description="KDD 2026 Tutorial: Interpretability in the Era of Large Language Models — full schedule, slides, references, and materials."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>Tutorials</h1>
+      <p>Full materials from the tutorials and workshops we organize — slides, schedules, and reading lists, all in one place.</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ============ KDD 2026 Tutorial ============ -->
+    <article id="kdd-2026">
+      <!-- Header -->
+      <section class="section" style="padding-top: 0;">
+        <span class="kicker" style="display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 14px;">KDD 2026 · Tutorial</span>
+        <h2 style="font-size:clamp(28px,4vw,38px);margin-top:18px;max-width:900px;">
+          Interpretability in the Era of Large Language Models: Mechanistic Methodology, Empirical Practices, and Applications
+        </h2>
+        <p class="t-authors">
+          Wei Zhang<sup>1</sup>, Zhengfu He<sup>2</sup>, Lulu Zhang<sup>1</sup>, Xuanjing Huang<sup>2</sup>, Jieping Ye<sup>1</sup>, Xu Shen<sup>1</sup>
+          <span class="aff"><sup>1</sup> Alibaba Group &nbsp;·&nbsp; <sup>2</sup> Fudan University</span>
+        </p>
+        <div class="t-meta">
+          <span class="chip">Sunday, August 9, 2026</span>
+          <span class="chip">1:00 PM – 5:00 PM</span>
+          <span class="chip">401B, International Convention Center in Jeju, Korea</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn btn-dark btn-sm" href="#schedule">Schedule</a>
+          <a class="btn btn-outline btn-sm" href="#slides">Tutorial Slides</a>
+          <a class="btn btn-outline btn-sm" href="#bibtex">Cite</a>
+        </div>
+      </section>
+
+      <!-- Abstract -->
+      <section class="section section-band" id="abstract">
+        <div class="container-narrow" style="padding:0;">
+          <h2 class="section-title">Abstract</h2>
+          <div class="prose">
+            <p>
+              The rapid evolution of Large Language Models (LLMs) has brought unprecedented capabilities across reasoning, coding, and multi-modal tasks. However, as performance scales, their opaque "black-box" nature raises a critical challenge: <strong>How can we trace the origins of emergent intelligence, and more importantly, how can we leverage these internal mechanisms to guide model optimization?</strong>
+            </p>
+            <p>
+              This tutorial provides a comprehensive, end-to-end view of LLM interpretability, transitioning from <em>microscopic neural analysis</em> to <em>macroscopic application and deployment</em>. It is systematically organized into five core sections: <strong>i) Unlocking the Black Box:</strong> We begin with the evolution of LLM interpretability and highlight recent breakthroughs from leading research teams. <strong>ii) Methodology:</strong> We present a rigorous overview of foundational theories (e.g., mathematical framework for transformer, biological mechanisms in LLMs) and essential methods (e.g., path patching, logit lens, and neuron description). <strong>iii) Anatomy of LLMs:</strong> Using advanced techniques to decode internal semantic features, neural circuits, and complex behaviors, we interpret how models perform reasoning, factual recall, and in-context learning. <strong>iv) Applications:</strong> We show how to transfer interpretability insights into actionable improvements across the LLM pipeline, including interpretability-guided data synthesis (data value scoring, corpus filtering, and activation-based data diagnosis). We also present Pinpoint Training and Steering for precise capability gains, and Pinpoint Quantization for extreme low-bit compression with minimal capability loss. <strong>v) Advanced Topics:</strong> We conclude by exploring how these interpretability paradigms scale and inspire the design of frontier architectures, agentic systems, and thinking models.
+            </p>
+            <p>
+              In this tutorial, researchers and engineers will gain the theoretical frameworks and practical engineering toolkits needed to understand, steer, and efficiently deploy LLMs in real-world production environments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What you will learn -->
+      <section class="section" id="overview">
+        <h2 class="section-title text-center">What You Will Learn</h2>
+        <p class="section-subtitle text-center">From microscopic neural analysis to macroscopic industrial deployment</p>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Unlocking the Black Box</h3>
+            <p>Evolution of LLM interpretability and recent breakthroughs from leading research teams (Anthropic, OpenMOSS).</p>
+          </div>
+          <div class="card">
+            <h3>Methodology &amp; Theory</h3>
+            <p>Mathematical frameworks for transformers, biological mechanisms, path patching, logit lens, and neuron descriptions.</p>
+          </div>
+          <div class="card">
+            <h3>Anatomy of LLMs</h3>
+            <p>Decode internal semantic features, neural circuits, and complex behaviors like reasoning, factual recall, and ICL.</p>
+          </div>
+          <div class="card">
+            <h3>Industrial Applications</h3>
+            <p>Data synthesis, corpus filtering, pinpoint training for precise gains, and extreme low-bit quantization.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audience -->
+      <section class="section section-band" id="audience">
+        <h2 class="section-title text-center">Target Audience &amp; Prerequisites</h2>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));max-width:900px;margin:0 auto;">
+          <div class="card">
+            <h3>Who Should Attend</h3>
+            <p>
+              <strong>AI/ML Researchers</strong> — Trustworthy AI &amp; Mechanistic Interpretability<br />
+              <strong>LLM Engineers</strong> — Training, fine-tuning, and aligning LLMs<br />
+              <strong>Data Scientists</strong> — Data mining &amp; LLM cognition intersection<br />
+              <strong>Deployment Engineers</strong> — Model compression &amp; serving frameworks
+            </p>
+          </div>
+          <div class="card">
+            <h3>Expected Background</h3>
+            <p>
+              ✓ Solid foundation in ML/DL (Transformer architecture)<br />
+              ✓ Basic LLM training pipeline (Pre-training, SFT, Alignment)<br />
+              ✓ Python &amp; PyTorch proficiency<br /><br />
+              <strong>Helpful (not required):</strong> experience with sparse autoencoders; familiarity with causal tracing / probing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule -->
+      <section class="section" id="schedule">
+        <h2 class="section-title text-center">Tutorial Schedule</h2>
+        <p class="section-subtitle text-center">Five parts, four hours, one coffee break</p>
+        <div style="max-width:860px;margin:0 auto;">
+          <div class="schedule">
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="schedule-duration">30 min</span>
+                <span class="schedule-slot">Part I</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Introduction</h3>
+                <span class="schedule-format">Lecture</span>
+                <ul>
+                  <li>The evolution of LLM interpretability</li>
+                  <li>Key recent breakthroughs from leading research teams</li>
+                  <li>Circuit Tracing, Global Space, Persona Features</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="schedule-duration">30 min</span>
+                <span class="schedule-slot">Part II</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Fundamentals of LLM Interpretability</h3>
+                <span class="schedule-format">Lecture &amp; Demo</span>
+                <ul>
+                  <li>Foundational theories: Mathematical Framework for Transformer Circuits</li>
+                  <li>Biological mechanisms in LLMs</li>
+                  <li>Core methods: LogitLens, Path Patching, Neuron Descriptions</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="schedule-duration">45 min</span>
+                <span class="schedule-slot">Part III</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Advances in Mechanistic Interpretability</h3>
+                <span class="schedule-format">Lecture &amp; Demo</span>
+                <ul>
+                  <li>Decoding semantic features and neural circuits</li>
+                  <li>Sparse Autoencoders &amp; Low-Rank Sparse Decomposition</li>
+                  <li>Interpreting reasoning, factual recall, and in-context learning</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="schedule-item is-break">
+              <div class="schedule-time">
+                <span class="schedule-duration">30 min</span>
+                <span class="schedule-slot">Break</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Coffee Break</h3>
+                <span class="schedule-format">Networking</span>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="schedule-duration">45 min</span>
+                <span class="schedule-slot">Part IV</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Interpretability-Driven Applications</h3>
+                <span class="schedule-format">Lecture &amp; Demo</span>
+                <ul>
+                  <li>Data Synthesis: Interpretability-driven corpus filtering &amp; data diagnosis</li>
+                  <li>Pinpoint Training: Precise capability gains via interpretability guidance</li>
+                  <li>Pinpoint Quantization: Extreme low-bit compression with minimal capability loss</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="schedule-duration">30 min</span>
+                <span class="schedule-slot">Part V</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Advanced Topics &amp; Future Directions</h3>
+                <span class="schedule-format">Lecture</span>
+                <ul>
+                  <li>Inspiring the design of frontier architectures</li>
+                  <li>Transfer to agentic systems and thinking models</li>
+                  <li>Scaling interpretability to next-generation LLMs</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Presenters -->
+      <section class="section section-band" id="presenters">
+        <h2 class="section-title text-center">Presenters</h2>
+        <p class="section-subtitle text-center"></p>
+        <div class="presenter-grid" style="max-width:1000px;margin:0 auto;">
+          <div class="presenter-card">
+            <img src="/images/jieping_ye.jpg" alt="Jieping Ye" />
+            <h3>Jieping Ye</h3>
+            <p class="presenter-affil">Alibaba Group</p>
+            <p class="presenter-bio">
+              IEEE Fellow (2019) &amp; ACM Distinguished Scientist (2020). 450+ papers, 54,500+ citations, h-index 117. Research in ML, data mining, and AI. Honors include NSF CAREER Award and KDD Best Student Paper Award.
+            </p>
+          </div>
+          <div class="presenter-card">
+            <img src="/images/zhengfu_he.jpg" alt="Zhengfu He" />
+            <h3>Zhengfu He</h3>
+            <p class="presenter-affil">Fudan University</p>
+            <p class="presenter-bio">
+              Leads interpretability research at OpenMOSS. Pioneered SAE scaling to Llama-3.1-8B, novel attention replacement models (Lorsa), and Complete Replacement Models for circuit tracing. 6 papers at ICLR/ACL/EMNLP, 900+ citations.
+            </p>
+          </div>
+          <div class="presenter-card">
+            <img src="/images/xu_shen.jpg" alt="Xu Shen" />
+            <h3>Xu Shen</h3>
+            <p class="presenter-affil">Alibaba Group</p>
+            <p class="presenter-bio">
+              Leads the Large Model Interpretability team. Ph.D. from USTC. Focus on internal mechanisms and operational principles of large models. 40+ papers at ICLR/ICML/NeurIPS/ACL/CVPR, 2,400+ citations.
+            </p>
+          </div>
+        </div>
+
+        <h2 class="section-title text-center" style="margin-top:56px;">Contributors</h2>
+        <p class="section-subtitle text-center"></p>
+        <div class="presenter-grid" style="max-width:1000px;margin:0 auto;">
+          <div class="presenter-card">
+            <img src="/images/xuanjing_huang.jpg" alt="Xuanjing Huang" />
+            <h3>Xuanjing Huang</h3>
+            <p class="presenter-affil">Fudan University</p>
+            <p class="presenter-bio">
+              NLP and LLM research. 300+ papers, 30,000+ citations, 8 outstanding paper awards. Executive Committee Member of ACL, Chair of AACL.
+            </p>
+          </div>
+          <div class="presenter-card">
+            <img src="/images/wei_zhang.jpg" alt="Wei Zhang" />
+            <h3>Wei Zhang</h3>
+            <p class="presenter-affil">Alibaba Group</p>
+            <p class="presenter-bio">
+              Ph.D. from USTC. Research on internal computational mechanisms and interpretability-driven approaches. Publications at ICML, CVPR, ICCV.
+            </p>
+          </div>
+          <div class="presenter-card">
+            <img src="/images/lulu_zhang.jpg" alt="Lulu Zhang" />
+            <h3>Lulu Zhang</h3>
+            <p class="presenter-affil">Alibaba Group</p>
+            <p class="presenter-bio">
+              Research collaboration and academic engagement. Workflow Chair for KDD 2023 ADS Track, co-organized KDD Cup 2020.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- References -->
+      <section class="section" id="references">
+        <h2 class="section-title text-center">Key References</h2>
+        <p class="section-subtitle text-center"></p>
+        <div style="max-width:860px;margin:0 auto;">
+          <div class="refs">
+            <div class="ref-item">
+              <span class="ref-tag">Circuit Tracing</span>
+              <p>Ameisen et al. "Circuit Tracing: Revealing Computational Graphs in Language Models." <em>Transformer Circuits Thread</em>, 2025.</p>
+            </div>
+            <div class="ref-item">
+              <span class="ref-tag">Biology of LLMs</span>
+              <p>Lindsey et al. "On the Biology of a Large Language Model." <em>Transformer Circuits Thread</em>, 2025.</p>
+            </div>
+            <div class="ref-item">
+              <span class="ref-tag">LlamaScope SAE</span>
+              <p>He et al. "Llama Scope: Extracting Millions of Features from Llama-3.1-8B with Sparse Autoencoders." 2024.</p>
+            </div>
+            <div class="ref-item">
+              <span class="ref-tag">Pinpoint Tuning</span>
+              <p>Chen et al. "From Yes-Men to Truth-Tellers: Addressing Sycophancy in Large Language Models with Pinpoint Tuning." <em>ICML</em>, 2024.</p>
+            </div>
+            <div class="ref-item">
+              <span class="ref-tag">Complete Circuit Tracing</span>
+              <p>Shu et al. "Bridging the Attention Gap: Complete Replacement Models for Complete Circuit Tracing." <em>OpenMOSS</em>, 2026.</p>
+            </div>
+            <div class="ref-item">
+              <span class="ref-tag">Attention Decomposition</span>
+              <p>He et al. "Towards Understanding the Nature of Attention with Low-Rank Sparse Decomposition." <em>ICLR</em>, 2026.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slides & materials -->
+      <section class="section section-band" id="slides">
+        <h2 class="section-title text-center">Tutorial Slides</h2>
+        <p class="section-subtitle text-center">Download or view our tutorial materials</p>
+        <div style="max-width:860px;margin:0 auto;">
+          <div class="slides-box">
+            <div class="slides-item">
+              <div class="slides-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
+              <div class="slides-info">
+                <h3>Full Tutorial Slides</h3>
+                <p>Complete slide deck covering all five parts of the tutorial.</p>
+              </div>
+              <span class="btn btn-sm btn-disabled">Coming Soon</span>
+            </div>
+            <div class="slides-item">
+              <div class="slides-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <div class="slides-info">
+                <h3>Interpretability Reading List</h3>
+                <p>A curated collection of key papers and resources on LLM interpretability.</p>
+              </div>
+              <a class="btn btn-sm btn-clay" href="/materials/merged_interpretability_reading_list.html" target="_blank" rel="noopener">View</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BibTeX -->
+      <section class="section" id="bibtex">
+        <h2 class="section-title text-center">Citing This Tutorial</h2>
+        <p class="section-subtitle text-center">If you find this tutorial helpful, please cite:</p>
+        <div style="max-width:860px;margin:0 auto;">
+          <pre class="bibtex"><code>@inproceedings&#123;zhang2026interpretability,
+  title=&#123;Interpretability in the Era of Large Language Models: Mechanistic Methodology, Empirical Practices, and Applications&#125;,
+  author=&#123;Zhang, Wei and He, Zhengfu and Zhang, Lulu and Huang, Xuanjing and Ye, Jieping and Shen, Xu&#125;,
+  booktitle=&#123;Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD '26)&#125;,
+  year=&#123;2026&#125;,
+  address=&#123;Jeju Island, Republic of Korea&#125;,
+  doi=&#123;10.1145/3770855.3816451&#125;
+&#125;</code></pre>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section section-band" id="contact">
+        <h2 class="section-title text-center">Contact</h2>
+        <p class="section-subtitle text-center">For any questions regarding this tutorial, please reach out:</p>
+        <div class="text-center">
+          <a class="contact-card" href={`mailto:${SITE.contactEmail}`}>✉ {SITE.contactEmail}</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</Layout>

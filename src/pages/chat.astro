@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../consts';
+---
+
+<Layout
+  title="Chat"
+  description="An AI assistant grounded in the LLM Interpretability Hub's papers, tutorials, and tools — coming soon."
+>
+  <header class="page-header">
+    <div class="container">
+      <h1>Chat</h1>
+      <p>An AI assistant that answers questions using only the content of this hub.</p>
+    </div>
+  </header>
+
+  <div class="container" style="padding-bottom: 80px;">
+    <div class="placeholder-panel">
+      <h2>Launching soon</h2>
+      <p>
+        We are building an assistant that is grounded in the hub's research library, tutorial materials, and tool
+        catalog — so you can ask questions like "Which SAEs exist for MoE models?" and get answers with citations.
+        Until then, feel free to reach out directly.
+      </p>
+      <a class="btn btn-dark" href={`mailto:${SITE.contactEmail}`}>Contact us</a>
+    </div>
+  </div>
+</Layout>
