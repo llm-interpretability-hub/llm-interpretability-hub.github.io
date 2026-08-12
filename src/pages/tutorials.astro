@@ -34,7 +34,7 @@ import { SITE } from '../consts';
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
           <a class="btn btn-dark btn-sm" href="#schedule">Schedule</a>
-          <a class="btn btn-outline btn-sm" href="#slides">Tutorial Slides</a>
+          <a class="btn btn-clay btn-sm" href="/materials/kdd26_tutorial_interpretability_final.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
           <a class="btn btn-outline btn-sm" href="#bibtex">Cite</a>
         </div>
       </section>
@@ -109,7 +109,7 @@ import { SITE } from '../consts';
       <!-- Schedule -->
       <section class="section" id="schedule">
         <h2 class="section-title text-center">Tutorial Schedule</h2>
-        <p class="section-subtitle text-center">Five parts, four hours, one coffee break</p>
+        <p class="section-subtitle text-center">Five parts, four hours, one coffee break, and a closing Q&amp;A</p>
         <div style="max-width:860px;margin:0 auto;">
           <div class="schedule">
             <div class="schedule-item">
@@ -123,7 +123,6 @@ import { SITE } from '../consts';
                 <ul>
                   <li>The evolution of LLM interpretability</li>
                   <li>Key recent breakthroughs from leading research teams</li>
-                  <li>Circuit Tracing, Global Space, Persona Features</li>
                 </ul>
               </div>
             </div>
@@ -135,11 +134,11 @@ import { SITE } from '../consts';
               </div>
               <div class="schedule-detail">
                 <h3>Fundamentals of LLM Interpretability</h3>
-                <span class="schedule-format">Lecture &amp; Demo</span>
+                <span class="schedule-format">Lecture</span>
                 <ul>
-                  <li>Foundational theories: Mathematical Framework for Transformer Circuits</li>
-                  <li>Biological mechanisms in LLMs</li>
-                  <li>Core methods: LogitLens, Path Patching, Neuron Descriptions</li>
+                  <li>Foundations: residual connections, MLP neurons, attention heads</li>
+                  <li>Interpreting each individual component</li>
+                  <li>Core methods: LogitLens, Path Patching, Sparse Autoencoders</li>
                 </ul>
               </div>
             </div>
@@ -151,10 +150,10 @@ import { SITE } from '../consts';
               </div>
               <div class="schedule-detail">
                 <h3>Advances in Mechanistic Interpretability</h3>
-                <span class="schedule-format">Lecture &amp; Demo</span>
+                <span class="schedule-format">Lecture</span>
                 <ul>
                   <li>Decoding semantic features and neural circuits</li>
-                  <li>Sparse Autoencoders &amp; Low-Rank Sparse Decomposition</li>
+                  <li>Advances in sparse coding methods</li>
                   <li>Interpreting reasoning, factual recall, and in-context learning</li>
                 </ul>
               </div>
@@ -167,7 +166,6 @@ import { SITE } from '../consts';
               </div>
               <div class="schedule-detail">
                 <h3>Coffee Break</h3>
-                <span class="schedule-format">Networking</span>
               </div>
             </div>
 
@@ -178,11 +176,11 @@ import { SITE } from '../consts';
               </div>
               <div class="schedule-detail">
                 <h3>Interpretability-Driven Applications</h3>
-                <span class="schedule-format">Lecture &amp; Demo</span>
+                <span class="schedule-format">Lecture</span>
                 <ul>
-                  <li>Data Synthesis: Interpretability-driven corpus filtering &amp; data diagnosis</li>
-                  <li>Pinpoint Training: Precise capability gains via interpretability guidance</li>
-                  <li>Pinpoint Quantization: Extreme low-bit compression with minimal capability loss</li>
+                  <li>Training: Multilingual Enhancement</li>
+                  <li>Inference: LLM Quantization</li>
+                  <li>Data: Data Synthesis/Selection</li>
                 </ul>
               </div>
             </div>
@@ -196,10 +194,21 @@ import { SITE } from '../consts';
                 <h3>Advanced Topics &amp; Future Directions</h3>
                 <span class="schedule-format">Lecture</span>
                 <ul>
-                  <li>Inspiring the design of frontier architectures</li>
-                  <li>Transfer to agentic systems and thinking models</li>
-                  <li>Scaling interpretability to next-generation LLMs</li>
+                  <li>Reasoning and Agentic Coding</li>
+                  <li>Inspiring the design of LLM architecture</li>
+                  <li>Safety Awareness</li>
                 </ul>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <span class="schedule-duration">30 min</span>
+                <span class="schedule-slot">Q&amp;A</span>
+              </div>
+              <div class="schedule-detail">
+                <h3>Q&amp;A</h3>
+                <span class="schedule-format">Open Discussion</span>
               </div>
             </div>
           </div>
@@ -313,7 +322,7 @@ import { SITE } from '../consts';
                 <h3>Full Tutorial Slides</h3>
                 <p>Complete slide deck covering all five parts of the tutorial.</p>
               </div>
-              <span class="btn btn-sm btn-disabled">Coming Soon</span>
+              <a class="btn btn-sm btn-clay" href="/materials/kdd26_tutorial_interpretability_final.pdf" target="_blank" rel="noopener">Download PDF</a>
             </div>
             <div class="slides-item">
               <div class="slides-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
